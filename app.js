@@ -1,5 +1,5 @@
 // =====================================================================
-// Lerntrainer – Programmlogik. Inhalte liegen in content/, nicht hier.
+// Lerntrainer – Programmlogik. Inhalte liegen in Content/, nicht hier.
 // =====================================================================
 (async () => {
 const B = window.B440, app = document.getElementById('app');
@@ -334,7 +334,7 @@ function methode() {
   <h3>Empfohlener Ablauf</h3><p>Täglich 30–45 Minuten: erst fällige Wiederholungen, dann ein neues Thema, dann eine Rechenaufgabe in Stufe C. Lieber jeden Tag kurz als selten lang. In der letzten Woche vor der Prüfung nichts Neues mehr – nur Mix-Training und Probeklausuren.</p>
   <h3>Deine Daten</h3><p>Der Fortschritt liegt nur auf diesem Gerät. Zum Übertragen: hier kopieren und auf dem anderen Gerät einfügen.</p>
   <div class="row"><button class="btn g" id="exp">Fortschritt kopieren</button><button class="btn g" id="imp">Fortschritt einfügen</button><button class="btn g" id="rst">Zurücksetzen</button></div><textarea class="area" id="io" rows="4" hidden aria-label="Fortschrittsdaten"></textarea><div id="iom"></div>
-  <h3>Eigene Themen ergänzen</h3><p>Vorlagen liegen im Ordner <code>vorlagen/</code>, die Themenliste in <code>content/registry.js</code>. Anleitung: README.md im Repository.${failed.size ? ` <b>Achtung:</b> ${failed.size} Datei(en) konnten nicht geladen werden: ${esc([...failed].join(', '))}.` : ''}</p>
+  <h3>Eigene Themen ergänzen</h3><p>Vorlagen liegen im Ordner <code>Vorlagen/</code>, die Themenliste in <code>Content/registry.js</code>. Anleitung: README.md im Repository.${failed.size ? ` <b>Achtung:</b> ${failed.size} Datei(en) konnten nicht geladen werden: ${esc([...failed].join(', '))}.` : ''}</p>
   <h3>Quellen</h3><p class="src"><a href="https://cognitiveresearchjournal.springeropen.com/articles/10.1186/s41235-017-0087-y">Weinstein u. a. 2018: Teaching the science of learning</a> · <a href="https://www.nature.com/articles/s44159-022-00089-1">Carpenter u. a. 2022: Spacing and retrieval practice</a> · <a href="https://doi.org/10.3758/s13423-023-02353-8">St. Hilaire u. a. 2024: Meta-Analyse Prequestion-Effekt</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29781391/">Hyperkorrektur im Unterricht (2018)</a> · <a href="https://www.retrievalpractice.org/strategies/2017/free-recall">Free Recall / Brain Dump</a> · <a href="https://en.wikipedia.org/wiki/Worked-example_effect">Worked-example-Effekt</a></p>
   <p class="hint">Flaggen: flag-icons (MIT-Lizenz). Karte: Natural Earth über world-atlas (ISC-Lizenz).</p></article></div>`;
   const io = document.getElementById('io'), msg = t => document.getElementById('iom').textContent = t;

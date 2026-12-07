@@ -169,7 +169,7 @@ window.B440 = { mods: {}, add(m) { this.mods[m.id] = m; }, h: {
   n: (x, d = 2) => Number(x).toLocaleString('de-DE', { maximumFractionDigits: d })
 } };
 </script>
-<script src="content/registry.js"></script>
+<script src="Content/registry.js"></script>
 <script src="app.js"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

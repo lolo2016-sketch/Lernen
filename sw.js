@@ -2,7 +2,7 @@
 // Strategie "erst Cache, im Hintergrund aktualisieren": Die App startet sofort, neue Inhalte
 // (z. B. neue Themen) erscheinen beim nächsten Öffnen. Eine Versionsnummer muss nicht gepflegt werden.
 const CACHE = 'lerntrainer';
-const CORE = ['./', './index.html', './app.js', './content/registry.js', './manifest.webmanifest', './icons/icon-192.png'];
+const CORE = ['./', './index.html', './app.js', './Content/registry.js', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
