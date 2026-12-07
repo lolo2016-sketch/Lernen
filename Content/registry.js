@@ -14,6 +14,8 @@
 
 B440.faecher = [
   { id: 'geo', t: 'Geografie',              sub: 'Länder, Hauptstädte, Flaggen und Lage' },
+  { id: 'aw',  t: 'Allgemeinwissen',        sub: 'Abiturniveau – Sprachen, Gesellschaft, MINT, Kultur' },
+  { id: 'pol', t: 'Politik',                sub: 'Ämter, Parteien, Programme, Köpfe – Stand 7.12.2026' },
   { id: 'bau', t: 'Baubetrieb 1',           sub: 'B440 · Erdbau, Baugruben, Stahlbetonbau' },
   { id: 'inv', t: 'Investitionsbewertung',  sub: 'B440 · Prof. Krimmling' }
 ];
@@ -43,6 +45,34 @@ B440.registry = [
   { id: 'g-oz',     fach: 'geo', kind: 'geo', region: 'oz' },
   { id: 'g-dach',   fach: 'geo', t: 'Deutschland: Bundesländer & Landeshauptstädte', kind: 'theorie', geplant: '16 Länder, Hauptstädte, Lage auf der Karte' },
   { id: 'g-fluss',  fach: 'geo', t: 'Flüsse, Gebirge & Meere', kind: 'theorie', geplant: 'Große Ströme, Gebirgszüge, Ozeane und Randmeere' },
+
+  // ---------- Allgemeinwissen (grp = Gruppe in der Themenansicht) ----------
+  { id: 'awDeu', fach: 'aw', grp: 'Sprachen & Literatur', file: 'content/aw/sprachen.js' },
+  { id: 'awEng', fach: 'aw', grp: 'Sprachen & Literatur', file: 'content/aw/sprachen.js' },
+  { id: 'awGes1',fach: 'aw', grp: 'Gesellschaft',         file: 'content/aw/gesellschaft.js' },
+  { id: 'awGes2',fach: 'aw', grp: 'Gesellschaft',         file: 'content/aw/gesellschaft.js' },
+  { id: 'awWirt',fach: 'aw', grp: 'Gesellschaft',         file: 'content/aw/gesellschaft.js' },
+  { id: 'awErd', fach: 'aw', grp: 'Gesellschaft',         file: 'content/aw/gesellschaft.js' },
+  { id: 'awMat', fach: 'aw', grp: 'Mathematik & Naturwissenschaften', file: 'content/aw/mint.js' },
+  { id: 'awPhy', fach: 'aw', grp: 'Mathematik & Naturwissenschaften', file: 'content/aw/mint.js' },
+  { id: 'awChe', fach: 'aw', grp: 'Mathematik & Naturwissenschaften', file: 'content/aw/mint.js' },
+  { id: 'awBio', fach: 'aw', grp: 'Mathematik & Naturwissenschaften', file: 'content/aw/mint.js' },
+  { id: 'awInf', fach: 'aw', grp: 'Mathematik & Naturwissenschaften', file: 'content/aw/mint.js' },
+  { id: 'awPhi', fach: 'aw', grp: 'Kultur & Denken', file: 'content/aw/kultur.js' },
+  { id: 'awKun', fach: 'aw', grp: 'Kultur & Denken', file: 'content/aw/kultur.js' },
+  { id: 'awFra', fach: 'aw', grp: 'Sprachen & Literatur', t: 'Französisch / Latein', kind: 'theorie', geplant: 'Grundgrammatik, wichtige Wendungen, Fremdwörter aus dem Latein' },
+  { id: 'awSpo', fach: 'aw', grp: 'Kultur & Denken', t: 'Sport & Gesundheit', kind: 'theorie', geplant: 'Trainingslehre, Ernährung, Olympische Spiele' },
+
+  // ---------- Politik (Stand 7.12.2026 – bei Personalwechseln Datei anpassen) ----------
+  { id: 'polStaat', fach: 'pol', grp: 'Staat & Ämter',  file: 'content/pol/staat.js' },
+  { id: 'polReg',   fach: 'pol', grp: 'Staat & Ämter',  file: 'content/pol/regierung.js' },
+  { id: 'polLand',  fach: 'pol', grp: 'Staat & Ämter',  file: 'content/pol/laender.js' },
+  { id: 'polInt',   fach: 'pol', grp: 'Staat & Ämter',  file: 'content/pol/international.js' },
+  { id: 'polPart',  fach: 'pol', grp: 'Parteien & Positionen', file: 'content/pol/parteien.js' },
+  { id: 'polProg',  fach: 'pol', grp: 'Parteien & Positionen', file: 'content/pol/programme.js' },
+  { id: 'polPers',  fach: 'pol', grp: 'Parteien & Positionen', file: 'content/pol/personen.js' },
+  { id: 'polWahl27',fach: 'pol', grp: 'Parteien & Positionen', t: 'Bundespräsidentenwahl & SPD-Spitze 2027', kind: 'theorie', geplant: 'Nach dem 30.1.2027 und dem SPD-Parteitag ergänzen' },
+  { id: 'polKom',   fach: 'pol', grp: 'Staat & Ämter', t: 'Kommunalpolitik', kind: 'theorie', geplant: 'Gemeinderat, Bürgermeister, Kreistag, Bürgerbeteiligung' },
 
   // ---------- Baubetrieb 1: Theorie ----------
   { id: 'bw',  fach: 'bau', file: 'content/bw.js' },
