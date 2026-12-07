@@ -1,6 +1,6 @@
 # Lerntrainer
 
-Lern-App (PWA) für **Geografie**, **Baubetrieb 1** und **Investitionsbewertung** (B440, HTW Dresden).
+Lern-App (PWA) für **Geografie**, **Allgemeinwissen** (Abiturniveau), **Politik** (Stand 7.12.2026), **Baubetrieb 1** und **Investitionsbewertung** (B440, HTW Dresden).
 Läuft im Browser, lässt sich auf dem Handy installieren und funktioniert offline.
 
 ## Was die App kann
@@ -58,6 +58,10 @@ vorlagen/               Vorlagen für neue Themen (werden nicht geladen)
    Für die geplanten Themen gibt es dort schon Platzhalter – die Zeile mit `geplant:` einfach ersetzen.
 
 **Rechenaufgabe**: genauso mit `vorlagen/rechnen-vorlage.js`.
+
+**Gruppen**: Mit `grp: '…'` in einem Registry-Eintrag legst du fest, unter welcher Zwischenüberschrift ein Thema erscheint. Eine Datei darf mehrere Themen enthalten (siehe `content/aw/`).
+
+**Politik aktuell halten**: Personalien stehen in `content/pol/*.js` mit Stand-Datum. Bei Wechseln (z. B. Bundespräsidentin ab Februar 2027, neue SPD-Spitze) einfach Tabelle und Fragen dort anpassen.
 
 **Neues Fach**: in `content/registry.js` bei `B440.faecher` ergänzen, z. B. `{ id: 'bwl', t: 'BWL', sub: 'Grundlagen' }`, und Themen mit `fach: 'bwl'` anlegen.
 

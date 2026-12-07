@@ -9,7 +9,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
 /* ---------- Dateien laden ---------- */
-const load = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.body.appendChild(s); });
+const LC = {}, load = src => LC[src] || (LC[src] = new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.body.appendChild(s); }));
 const failed = new Set();
 for (const f of (B.daten || [])) if (!(await load(f))) failed.add(f);
 await Promise.all(B.registry.filter(r => r.file).map(async r => { if (!(await load(r.file)) || !B.mods[r.id]) failed.add(r.id); }));
@@ -22,9 +22,9 @@ const MODS = B.registry.map(r => {
   const m = B.mods[r.id];
   if (!m) return {...r, t: r.t || r.id, planned: true, broken: true, geplant: 'Datei konnte nicht geladen werden: ' + (r.file || '')};
   const kind = m.sol ? 'rechnen' : 'theorie';
-  return {...m, ...r, kind, grp: kind === 'rechnen' ? 'Rechnen' : 'Theorie'};
+  return {...m, ...r, kind, grp: r.grp || m.grp || (kind === 'rechnen' ? 'Rechnen' : 'Theorie')};
 });
-MODS.forEach(m => { if (m.planned) m.grp = m.kind === 'rechnen' ? 'Rechnen' : (m.fach === 'geo' ? 'Weitere Themen' : 'Theorie'); });
+MODS.forEach(m => { if (m.planned) m.grp = m.grp || (m.kind === 'rechnen' ? 'Rechnen' : (m.fach === 'geo' ? 'Weitere Themen' : 'Theorie')); });
 const ACT = MODS.filter(m => !m.planned), byId = id => MODS.find(m => m.id === id);
 const itemsOf = m => m.kind === 'theorie' ? m.qs.map((q, i) => m.id + ':' + i) : m.kind === 'rechnen' ? [m.id + ':B', m.id + ':C'] : m.kind === 'geo' ? m.countries.flatMap(c => ['g:' + c.k + ':h', 'g:' + c.k + ':f', 'g:' + c.k + ':l']) : [];
 const modOfKey = k => { if (k.startsWith('g:')) { const c = LAND[k.split(':')[1]]; return ACT.find(m => m.kind === 'geo' && m.region === c.r); } return byId(k.split(':')[0]); };
@@ -118,7 +118,7 @@ function getQ(k) {
   }
   const [id, i] = k.split(':'), m = byId(id), q = m.qs[+i];
   if (q.s) return {k, type: 'self', q: q.q, e: q.e};
-  if (q.t === 'n') return {k, type: 'num', q: q.q, ans: q.a, u: q.u || '', e: q.e};
+  if (q.t === 'n') return {k, type: 'num', q: q.q, ans: q.a, u: q.u || '', e: q.e, ex: q.ex || (Number.isInteger(q.a) && !q.u)};
   return {k, type: 'mc', q: q.q, o: q.o.map(esc), a: q.a, e: q.e};
 }
 
@@ -149,7 +149,7 @@ function bindCard(el, Q, cb, opt = {}) {
   el.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (el.dataset.done) return; const ok = +b.dataset.j === Q.a; if (!opt.defer) { el.querySelectorAll('.opt')[Q.a].classList.add('r'); if (!ok) b.classList.add('w'); } else b.classList.add('sel'); fin(ok); });
   const ck = el.querySelector('.ck');
   if (ck) { const inp = el.querySelector('input'); const go = () => {
-    if (Q.type === 'num') { const x = parse(inp.value); if (isNaN(x)) return; fin(near(x, Q.ans), near(x, Q.ans) ? '' : `Lösung: ${n(Q.ans)} ${esc(Q.u)}.`); }
+    if (Q.type === 'num') { const x = parse(inp.value); if (isNaN(x)) return; fin(near(x, Q.ans, Q.ex), near(x, Q.ans, Q.ex) ? '' : `Lösung: ${Q.ex ? Q.ans : n(Q.ans)} ${esc(Q.u)}.`); }
     else { const v = norm(inp.value); if (!v) return; const acc = Q.acc.map(norm), hit = acc.includes(v), d = Math.min(...acc.map(a => lev(a, v))), L = norm(Q.sol).length, tol = L >= 9 ? 2 : L >= 5 ? 1 : 0;
       if (hit) fin(true); else if (d <= tol) fin(true, `Schreibweise: <b>${esc(Q.sol)}</b>.`); else fin(false, `Lösung: <b>${esc(Q.sol)}</b>.`); } };
     ck.onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); }; if (opt.focus) setTimeout(() => inp.focus({preventScroll: true}), 50); }
