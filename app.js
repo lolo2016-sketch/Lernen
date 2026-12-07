@@ -59,7 +59,10 @@ function head() {
   const f = S.fach, keys = fachKeys(f), fo = FA.find(x => x.id === f);
   document.getElementById('fachchips').innerHTML = FA.map(x => `<button data-f="${x.id}" aria-pressed="${x.id === f}">${esc(x.t)}</button>`).join('') + `<button data-f="alle" aria-pressed="${f === 'alle'}">Alle</button>`;
   document.querySelectorAll('#fachchips button').forEach(b => b.onclick = () => { S.fach = b.dataset.f; save(); head(); render(); });
-  document.getElementById('pct').textContent = pct(keys) + ' %';
+  const P = pct(keys); document.getElementById('pct').textContent = P + ' %'; document.getElementById('ovp').textContent = P + ' %'; document.getElementById('ovr').style.setProperty('--p', P);
+  document.getElementById('ovb').title = (f === 'alle' ? 'Alle Fächer' : fo.t) + ': ' + P + ' % durchgearbeitet';
+  document.getElementById('fl').innerHTML = [...FA, {id: 'alle', t: 'Alle Fächer'}].map(x => { const p = pct(fachKeys(x.id)); return `<button data-f="${x.id}" aria-pressed="${x.id === f}"><span>${esc(x.t)}</span><i><b style="width:${p}%"></b></i><span>${p} %</span></button>`; }).join('');
+  document.querySelectorAll('#fl button').forEach(b => b.onclick = () => { S.fach = b.dataset.f; save(); head(); render(); });
   document.getElementById('pctl').textContent = (f === 'alle' ? 'aller Fächer' : esc(fo.t)) + ' durchgearbeitet · ' + (keys.length ? Math.round(100 * keys.filter(firm).length / keys.length) : 0) + ' % gefestigt';
   const ms = MODS.filter(m => f === 'alle' || m.fach === f), grps = [...new Set(ms.map(m => f === 'alle' ? FA.find(x => x.id === m.fach).t : m.grp))];
   document.getElementById('bars').innerHTML = grps.map(g => { const gm = ms.filter(m => (f === 'alle' ? FA.find(x => x.id === m.fach).t : m.grp) === g && !m.planned); if (!gm.length) return ''; const p = pct(gm.flatMap(itemsOf)); return `<div class="bar"><span>${esc(g)}</span><i><b style="width:${p}%"></b></i><span>${p} %</span></div>`; }).join('');
@@ -77,6 +80,10 @@ function tower() {
   s.innerHTML = g;
 }
 new ResizeObserver(tower).observe(document.getElementById('tower'));
+const OV = document.getElementById('ov');
+document.getElementById('ovb').onclick = () => { head(); OV.showModal(); tower(); };
+document.getElementById('ovx').onclick = () => OV.close();
+OV.addEventListener('click', e => { const r = OV.getBoundingClientRect(); if (e.target === OV && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) OV.close(); });
 
 /* ---------- Karte & Flaggen ---------- */
 const flag = k => `<img class="flag" src="flags/${k}.svg" alt="Flagge" loading="lazy">`;

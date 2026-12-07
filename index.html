@@ -20,7 +20,7 @@
    IDEA: Baustelle – jedes Thema ist ein Geschoss, das beim Lernen hochgezogen wird
    PICTURE: Rohbau-Turm im Kopf, Geschosse füllen sich mit dem Fortschritt des gewählten Fachs
    COLOUR/TYPE: Anthrazit-Kopf, Betongrau-Grund, Baustellengelb als einziger Akzent; Archivo
-   LAYOUT: Kopf (Fach, Prozent, Turm) · Inhalt in ruhiger Spalte · Navigation unten auf dem Handy */
+   LAYOUT: schmaler Kopf (Marke, Übersicht-Knopf, Fächer) · Übersicht mit Prozent und Turm als Fenster · Inhalt in ruhiger Spalte · Navigation unten auf dem Handy */
 :root{color-scheme:light dark;--bg:light-dark(#eeece7,#17181a);--card:light-dark(#fff,#222428);--ink:light-dark(#1b1c1e,#ecebe7);--mut:light-dark(#5d5f63,#a4a6aa);--line:light-dark(#d6d3cc,#383a3f);--yel:#ffc21a;--yel2:light-dark(#fff1c2,#3b3216);--ok:light-dark(#1e7a4a,#58c48b);--okbg:light-dark(#e3f4ea,#173326);--bad:light-dark(#b3261e,#f08a80);--badbg:light-dark(#fbe7e5,#3a1f1d);--conc:light-dark(#d4d0c8,#3b3d42);--land:light-dark(#ebe8e1,#34363a);--sea:light-dark(#d9e6ec,#1c2a33)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -32,8 +32,25 @@ button,input,textarea{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.top{background:#1b1c1e;color:#f2f1ed;padding:calc(clamp(18px,3vw,36px) + env(safe-area-inset-top)) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.top{background:#1b1c1e;color:#f2f1ed;padding:calc(12px + env(safe-area-inset-top)) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.bar1{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.bar1 .brand{margin:0;font-weight:800;font-size:19px;color:#f2f1ed;letter-spacing:.01em}
+.ovb{display:flex;align-items:center;gap:9px;background:#2c2e32;border:1px solid #3d3f44;border-radius:22px;padding:5px 14px 5px 6px;min-height:44px;cursor:pointer;color:#e6e5e0;font-size:15px}
+.ovb b{color:var(--yel);font-variant-numeric:tabular-nums}
+.ring{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--yel) calc(var(--p,0)*1%),#45474c 0);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px)}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px)) 6px;padding:0 max(4vw,16px) 4px}
+.chips::-webkit-scrollbar{display:none}.chips button{flex:none;white-space:nowrap}
+.ov{border:0;padding:clamp(18px,3vw,30px);background:#1b1c1e;color:#f2f1ed;width:min(760px,100vw);max-width:100vw;max-height:100dvh;margin:auto;border-radius:14px}
+.ov::backdrop{background:rgba(0,0,0,.55)}
+.ov[open]{animation:ovin .18s ease-out}@keyframes ovin{from{opacity:0;transform:translateY(12px)}}
+.ovh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ovh h2{margin:0;font-size:20px}
+.ovx{background:#2c2e32;border:1px solid #3d3f44;color:#f2f1ed;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:17px}
+.ovs{font-size:16px;margin:18px 0 8px;color:#f2f1ed}
+.fl{display:grid;gap:6px}
+.fl button{display:grid;grid-template-columns:minmax(0,1fr) 90px 3.2em;gap:10px;align-items:center;background:#25272b;border:1px solid #3a3c41;border-radius:10px;padding:10px 12px;min-height:48px;cursor:pointer;color:#e6e5e0;text-align:left}
+.fl button[aria-pressed=true]{border-color:var(--yel)}
+.fl i{display:block;height:8px;background:#3a3b3f;border-radius:4px;overflow:hidden}.fl i b{display:block;height:100%;background:var(--yel)}
+.fl span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .chips button{background:#2c2e32;border:1px solid #3d3f44;border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer;color:#e6e5e0}
 .chips button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1b1c1e;font-weight:700}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(12px,4vw,40px);align-items:end}
@@ -49,24 +66,18 @@ button,input,textarea{font:inherit;color:inherit}
 .tabs{display:flex;gap:2px}
 .tabs button{background:transparent;border:0;border-bottom:4px solid transparent;padding:12px 14px;cursor:pointer;font-weight:600;min-height:48px;color:#d8d7d2}
 .tabs button[aria-selected=true]{color:#fff;border-color:var(--yel)}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr) 120px}.tower{height:190px}.bar{grid-template-columns:8.5em minmax(0,1fr) 3em}
+@media(max-width:700px){.ov{border-radius:14px 14px 0 0;margin:auto 0 0;width:100vw;padding-bottom:calc(20px + env(safe-area-inset-bottom))}.hero{grid-template-columns:minmax(0,1fr) 120px}.tower{height:190px}.bar{grid-template-columns:8.5em minmax(0,1fr) 3em}
  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1b1c1e;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #333}
  .tabs button{flex:1;border-bottom:0;border-top:3px solid transparent;font-size:14px;padding:10px 4px}.tabs button[aria-selected=true]{border-top-color:var(--yel)}
  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}}
 </style>
 <header class="top">
  <div class="wrap">
-  <div class="chips" id="fachchips" aria-label="Fach wählen"></div>
-  <div class="hero">
-   <div>
-    <p class="brand">Lerntrainer</p>
-    <div class="pct" id="pct">0 %</div>
-    <div class="pctl" id="pctl"></div>
-    <div class="bars" id="bars"></div>
-    <p class="avail" id="avail"></p>
-   </div>
-   <div class="tower" aria-hidden="true"><svg id="tower"></svg></div>
+  <div class="bar1">
+   <p class="brand">Lerntrainer</p>
+   <button class="ovb" id="ovb" aria-haspopup="dialog" aria-controls="ov"><span class="ring" id="ovr"></span><span><b id="ovp">0 %</b> Übersicht</span></button>
   </div>
+  <div class="chips" id="fachchips" aria-label="Fach wählen"></div>
   <nav class="tabs" role="tablist">
    <button role="tab" data-v="heute" aria-selected="true">Heute</button>
    <button role="tab" data-v="themen" aria-selected="false">Themen</button>
@@ -75,6 +86,20 @@ button,input,textarea{font:inherit;color:inherit}
   </nav>
  </div>
 </header>
+<dialog class="ov" id="ov" aria-labelledby="ovt">
+ <div class="ovh"><h2 id="ovt">Übersicht</h2><button class="ovx" id="ovx" aria-label="Übersicht schließen">✕</button></div>
+ <div class="hero">
+  <div>
+   <div class="pct" id="pct">0 %</div>
+   <div class="pctl" id="pctl"></div>
+   <div class="bars" id="bars"></div>
+   <p class="avail" id="avail"></p>
+  </div>
+  <div class="tower" aria-hidden="true"><svg id="tower"></svg></div>
+ </div>
+ <h3 class="ovs">Alle Fächer</h3>
+ <div class="fl" id="fl"></div>
+</dialog>
 
 <style>
 main{padding:clamp(18px,3vw,36px) 0 64px}
@@ -129,7 +154,7 @@ details.lt summary{cursor:pointer;font-weight:600;min-height:32px}
 .area{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;margin:6px 0}
 .btn{background:var(--yel);color:#1b1c1e;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:46px}
 .btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:default}
-.btn:focus-visible,.opt:focus-visible,.num:focus-visible,.txt:focus-visible,.area:focus-visible,.chips button:focus-visible,.tabs button:focus-visible,.lc:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.btn:focus-visible,.opt:focus-visible,.num:focus-visible,.txt:focus-visible,.area:focus-visible,.chips button:focus-visible,.tabs button:focus-visible,.lc:focus-visible,.ovb:focus-visible,.ovx:focus-visible,.fl button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 .chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
 .rhead{display:flex;justify-content:space-between;font-weight:700;margin-top:8px}
 .rbar{height:6px;background:var(--conc);border-radius:3px;overflow:hidden;margin:6px 0}.rbar b{display:block;height:100%;background:var(--yel);transition:width .3s}
