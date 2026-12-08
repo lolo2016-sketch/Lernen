@@ -100,7 +100,7 @@ document.getElementById('ovx').onclick = () => OV.close();
 OV.addEventListener('click', e => { const r = OV.getBoundingClientRect(); if (e.target === OV && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) OV.close(); });
 
 /* ---------- Lernzeit & Erinnerungen ---------- */
-const ST = document.getElementById('st'), WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], ICSD = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+const ST = document.getElementById('setdlg'), WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], ICSD = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
 function settings() {
   const z = S.set, d7 = timeSum(7), days7 = (() => { let n = 0; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() - i * DAY); if (S.time[d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')]) n++; } return n; })();
   document.getElementById('stb').innerHTML = `
