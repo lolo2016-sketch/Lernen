@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cLkw',part:'Baubetrieb',t:'Rechnen: Muldenkipper & Fahrzeuganzahl',src:'Übung Erdbau',ex:{Vg:15,fA:0.79,fF:1.08,G:23,rho:1.71,Qt:350,l:2,vL:12,vE:22,tw:2},

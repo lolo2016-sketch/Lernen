@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cDav',part:'Baubetrieb',t:'Rechnen: Wasserhaltung (Davidenkoff)',src:'Übung Wasserhaltung',ex:{k:2.4e-4,H:2.5,T:6,L1:50,L2:35,m:1.1,nn:1.9},

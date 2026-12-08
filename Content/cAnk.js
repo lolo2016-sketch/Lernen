@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cAnk',part:'Baubetrieb',t:'Rechnen: Einseitige Wandschalung – Anker',src:'Übung SB 1',ex:{s:40,H:6,a:2.55,F:150,nA:2},

@@ -1,4 +1,4 @@
-// Theoriethema – Aufbau siehe vorlagen/thema-vorlage.js
+// Theoriethema – Aufbau siehe Vorlagen/thema-vorlage.js
 B440.add({id:'bg',part:'Baubetrieb',t:'Baugruben & Verbau',merke:["Erkundung, Sicherung, Genehmigung, Beweissicherung (VOB/B § 3 Abs. 4)", "Kosten: Böschung < Spund/Trägerbohl < Bohrpfahl < Schlitzwand", "Gräben bis 1,25 m ungesichert, Arbeitsraum ≥ 0,50 m", "Spundwand dicht: Schlagen, Vibrieren, Einpressen", "Trägerbohlwand nicht dicht, häufigste Bauart", "Schlitzwand mit Suspension, Bohrpfahlwand überschnitten dicht", "offene vs. geschlossene Wasserhaltung"],src:'VL Block 3',txt:`
 <p>Abmessung abhängig von Grundriss, Gründungstiefe und -art, Nachbarnutzung, Boden, Grundwasser, Lasten. Innerstädtisch: <b>Erkundung, Sicherung, Genehmigung, Beweissicherung</b> (VOB/B § 3 Abs. 4: Zustand vorher in gemeinsamer Niederschrift; Gipsmarken, Rissmonitore). § 909 BGB: Nachbargrundstück darf die Stütze nicht verlieren.</p>
 <p><b>Wände:</b> geböscht (mit/ohne Sicherung) · senkrecht nachgiebig (Spundwand, Trägerbohlwand) · senkrecht verformungsarm (Bohrpfahlwand, Schlitzwand). Kosten: Böschung € → Spund/Trägerbohl €€ → Bohrpfahl €€€ → Schlitzwand €€€€.</p>

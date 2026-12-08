@@ -1,4 +1,4 @@
-// Theoriethema – Aufbau siehe vorlagen/thema-vorlage.js
+// Theoriethema – Aufbau siehe Vorlagen/thema-vorlage.js
 B440.add({id:'pb',part:'Baubetrieb',t:'Partner am Bau & Vertragsformen',merke:["HOAI-Lph 1–9, Lph 8 = Objektüberwachung", "PM in Linienfunktion (mit Weisungsrecht) vs. Stabsfunktion (beratend)", "Planervertrag §§ 650p–650t BGB + HOAI; Bauvertrag § 631 BGB/VOB", "Einzelvergabe: Risiko beim Bauherrn", "GU 8–12 %, GP 5–10 %, meist Pauschalvertrag", "TU baut selbst, TÜ vergibt alles"],src:'VL Block 1',txt:`
 <p>Beteiligte: Bauherr, Planer (Architekt, Fachingenieure), Projektsteuerer, Prüfer, Baunebenindustrie (Vermesser, Labore, Kampfmittel), Behörden, BG Bau (Unfallversicherer, kontrolliert Baustellen), Träger öffentlicher Belange, Medienträger, Banken.</p>
 <p><b>Projektmanagement in Linienfunktion</b> = mit Weisungsrecht in der Hierarchie; <b>in Stabsfunktion</b> = Projektsteuerung berät die Gesamtprojektleitung ohne Weisungsrecht. Der Projektsteuerer hält Kosten und Qualitäten im definierten Projektrahmen.</p>

@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cDae',part:'Investitionsbewertung',t:'Rechnen: Dämmung – Energie, CO₂, Zahlungsreihe',src:'Ü-01, Ü-04',ex:{U1:1.777,U2:0.242,A:956.4,Fx:0.8,Gt:2964,eta:0.92,k:0.07},

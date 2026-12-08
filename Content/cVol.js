@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cVol',part:'Baubetrieb',t:'Rechnen: Baugrubenvolumen',src:'Übung Baugruben',ex:{a:10,b:5,h:1.73,w:60},

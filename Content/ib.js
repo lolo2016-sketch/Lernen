@@ -1,4 +1,4 @@
-// Theoriethema – Aufbau siehe vorlagen/thema-vorlage.js
+// Theoriethema – Aufbau siehe Vorlagen/thema-vorlage.js
 B440.add({id:'ib',part:'Investitionsbewertung',t:'Grundlagen & Finanzmathematik',merke:["wirtschaftlich = Vermögen des Investors steigt", "Zahlungsreihe: A₀ in t = 0, Z_t in t = 1…T", "Aufzinsen (1+i)^T, Abzinsen (1+i)^−T", "RBF = (1 − (1+i)^−T)/i, a = 1/RBF", "Annuitätendarlehen: Zins sinkt, Tilgung steigt", "idealer Finanzmarkt: ein Kalkulationszins"],src:'VL Krimmling 1–4',txt:`
 <p>Eine Investition ist <b>wirtschaftlich, wenn sie das Vermögen des Investors erhöht</b>. Sie wird als <b>Zahlungsreihe</b> dargestellt: t = 0 Investition A₀, t = 1…T Folgezahlungen Z_t = E_t − A_t (Periode 1 Jahr). Weil T mehrere Jahre umfasst, wirkt der Zins. T so kurz wie sinnvoll wählen (Lebensdauer der Hauptkomponenten, Darlehenslaufzeit). <b>Idealer Finanzmarkt:</b> ein Kalkulationszins i für Anlage und Kredit.</p>
 <div class="f">Aufzinsen Z_T = Z₀·(1+i)^T   ·   Abzinsen Z₀ = Z_T·(1+i)^−T</div>

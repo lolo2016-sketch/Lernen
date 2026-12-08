@@ -1,4 +1,4 @@
-// Theoriethema – Aufbau siehe vorlagen/thema-vorlage.js
+// Theoriethema – Aufbau siehe Vorlagen/thema-vorlage.js
 B440.add({id:'eb',part:'Baubetrieb',t:'Erdbau: Boden, Geräte, Verdichtung',merke:["Tiefbau maschinenintensiv; Lösen/Laden → Transport → Einbau", "Bodenklassen 1–7 alt, Homogenbereiche neu", "fm³ (natürlich) ist Bezugsgröße; f_A = V_n/V_L ≤ 1", "Transportgrenzen 2,55 / 3,0 / 3,2 / 4,0 m; 4 m Höhe; 40 t", "3–10 Baggerspiele je Fahrzeug", "D_Pr = ρ_d/ρ_Pr; bindig → Kneten/Druck, nichtbindig → Schwingung"],src:'VL Block 2',txt:`
 <p>Tiefbau ist <b>maschinenintensiv</b> (Hochbau lohnintensiv, ca. 50 % Lohn). Prozesskette: <b>Lösen/Laden → Transport → Einbau (Schütten, Verteilen, Verdichten)</b>.</p>
 <p><b>Bodenklassen alt (DIN 18300):</b> 1 Oberboden, 2 fließend, 3 leicht, 4 mittelschwer, 5 schwer lösbar, 6 leicht lösbarer Fels, 7 schwer lösbarer Fels. <b>Neu:</b> Homogenbereiche – Einteilung nach dem Zustand <i>vor dem Lösen</i> in Bereiche vergleichbarer Eigenschaften.</p>

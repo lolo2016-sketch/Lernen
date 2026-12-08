@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cKlg',part:'Baubetrieb',t:'Rechnen: Treppenhaus – Mengen & Kletterschalung',src:'Übung SB 2',ex:{H:28,a:5.5,b:3.5,d:0.25,nT:8,Mo:371.2,Hs:3.1},

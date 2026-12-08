@@ -1,4 +1,4 @@
-// Theoriethema – Aufbau siehe vorlagen/thema-vorlage.js
+// Theoriethema – Aufbau siehe Vorlagen/thema-vorlage.js
 B440.add({id:'iv',part:'Investitionsbewertung',t:'Kapitalwert, Endwert, Annuität, VDI 2067',merke:["statisch (eine Periode) vs. dynamisch (ganze Zahlungsreihe)", "K = −A₀ + Σ Z_t(1+i)^−t; K > 0 wirtschaftlich", "EW = K(1+i)^T, AN = K·a", "Sonderfälle: konstant (RBF) und mit Steigerung (DynRBF)", "VDI 2067: AN = AN_E − (AN_K + AN_V + AN_B + AN_S)", "Investor-Nutznießer-Problem"],src:'VL Krimmling 5–6, Annuitäten, VDI 2067',txt:`
 <p><b>Statische (kostenrechnerische) Verfahren:</b> eine Periode, einfaches Zinsmodell, kurze Projekte. <b>Dynamische (finanzmathematische):</b> komplette Zahlungsreihe, lange Laufzeiten; implizit (Unterlassensalternative = Anlage zu i) oder explizit (frei konfigurierbar).</p>
 <div class="f">K = −A₀ + Σ Z_t·(1+i)^−t   ·   EW = K·(1+i)^T = VM_I − VM_U   ·   AN = K·a</div>

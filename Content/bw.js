@@ -1,4 +1,4 @@
-// Theoriethema – Aufbau siehe vorlagen/thema-vorlage.js
+// Theoriethema – Aufbau siehe Vorlagen/thema-vorlage.js
 B440.add({id:'bw',part:'Baubetrieb',t:'Bauwirtschaft & Baumarkt',merke:["Bauwirtschaft i. e. S. = Baugewerbe (Planung + Ausführung), ohne Baustoffindustrie/-handel, Forschung, Behörden, Bauträger", "Bauleistung nach § 1 VOB/A: herstellen, instand halten, ändern, beseitigen", "Bauhaupt-, Bauneben- (Ausbau) und Bauhilfsgewerbe; seit WZ 2008 Abschnitt F, Gruppen 41–43", "Schlüsselindustrie, stark abhängig von der öffentlichen Hand", "Bauproduktion: ortsgebunden, Einzelfertigung, auf Bestellung", "Zweipoligkeit: Pol 1 (90–95 %, Preiswettbewerb, Kunde definiert Bausoll) vs. Pol 2 (5–10 %, Produktanbieter)"],src:'VL Block 1',txt:`
 <p><b>Bauwirtschaft im engeren Sinn = Baugewerbe:</b> industrielle und handwerkliche Ausführung von Bauleistungen (Planung + Ausführung), <i>ohne</i> Baustoffindustrie, Baustoffhandel, Forschung, Behörden, Bauträgergeschäft. <b>Bauleistung (§ 1 VOB/A):</b> Arbeiten jeder Art, durch die eine bauliche Anlage hergestellt, instand gehalten, geändert oder beseitigt wird.</p>
 <h4>Gliederung des Wirtschaftszweigs</h4>

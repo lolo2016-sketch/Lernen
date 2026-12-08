@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cKap',part:'Investitionsbewertung',t:'Rechnen: Kapitalwert mit und ohne Preisänderung',src:'Ü-04',ex:{A0:62166,Z:6356.79,i:0.025,T:20,j:0.05},

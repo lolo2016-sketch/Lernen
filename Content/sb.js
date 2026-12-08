@@ -1,4 +1,4 @@
-// Theoriethema – Aufbau siehe vorlagen/thema-vorlage.js
+// Theoriethema – Aufbau siehe Vorlagen/thema-vorlage.js
 B440.add({id:'sb',part:'Baubetrieb',t:'Stahlbeton: Beton, Schalung, Bewehrung',merke:["Drei Prozessketten: Schalung, Bewehrung, Beton", "Konsistenzklassen C0–C3, F1–F6, SVB", "Schalung: Schalhaut – Träger/Gurte – Anker/Stützen", "Rahmenschalung, Richtschloss BFD", "c_nom = c_min + Δc; c_v ≥ c_nom", "Kletterschalung abschnittsweise; Gleitschalung 12–30 cm/h, 2 × 12 h"],src:'VL Block 4',txt:`
 <p>Drei Prozessketten: <b>Schalung</b> (Vorfertigen, Transport, Ein-/Ausschalen) · <b>Bewehrung</b> (Vorfertigen, Transport, Verlegen) · <b>Beton</b> (Herstellen, Transport, Fördern, Einbauen/Verdichten, Nachbehandeln). Die Schalung hat den höchsten Lohnanteil.</p>
 <p><b>Konsistenz:</b> C0 sehr steif · C1/F1 steif · C2/F2 plastisch · C3/F3 weich · F4 sehr weich · F5 fließfähig · F6 sehr fließfähig · SVB. <b>Festigkeit:</b> C8/10–C50/60 normal, ab C55/67 hochfest, LC = Leichtbeton. <b>Rohdichte:</b> Leicht 800–2000, Normal 2000–2600, Schwer &gt; 2600 kg/m³. <b>Überwachungsklasse</b> 1 ≤ C25/30 · 2 C30/37–C50/60 (XS, XD, XA, XM) · 3 ≥ C55/67.</p>

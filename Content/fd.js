@@ -1,4 +1,4 @@
-// Theoriethema – Aufbau siehe vorlagen/thema-vorlage.js
+// Theoriethema – Aufbau siehe Vorlagen/thema-vorlage.js
 B440.add({id:'fd',part:'Baubetrieb',t:'Frischbetondruck nach DIN 18218',merke:["Druck hydrostatisch bis h_s, dann konstant bis h_E = v·t_E", "Obergrenze γ_c·H; Bemessung γ_F = 1,5", "F3: (14v + 18)·K₁ ≥ 25", "K₁ = 1 bei t_E = 5 h", "kälter: +3 %/K (F1–F4), +5 %/K (F5–SVB)", "h_s = σ/γ_c"],src:'Übung SB 1, DIN 18218',txt:`
 <p>Der Druck steigt hydrostatisch bis zur <b>Druckhöhe h_s</b>, bleibt dann konstant bis <b>h_E = v · t_E</b>. Obergrenze immer γ_c · H. Bemessung: σ_hd = γ_F · σ_hk mit γ_F = 1,5 (ungünstig).</p>
 <table><tr><th>F1</th><td>(5v + 21)·K₁ ≥ 25</td></tr><tr><th>F2</th><td>(10v + 19)·K₁ ≥ 25</td></tr><tr><th>F3</th><td>(14v + 18)·K₁ ≥ 25</td></tr><tr><th>F4</th><td>(17v + 17)·K₁ ≥ 25</td></tr><tr><th>F5 / F6 / SVB</th><td>25 + 30 / 38 / 33 · v · K₁ ≥ 30</td></tr></table>

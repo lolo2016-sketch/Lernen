@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cFbd',part:'Baubetrieb',t:'Rechnen: Steiggeschwindigkeit & Betondisposition',src:'Übung SB 1',ex:{k:'F3',b:14,c:18,s:40,Te:12,Tr:15,tE:5,K:1,L:10,D:0.3,H:6,Vf:6},

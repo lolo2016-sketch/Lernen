@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cFin',part:'Investitionsbewertung',t:'Rechnen: Finanzmathematik & Darlehen',src:'Ü-02',ex:{Z:100000,i:0.035,T:20},

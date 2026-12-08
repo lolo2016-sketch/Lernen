@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cBag',part:'Baubetrieb',t:'Rechnen: Baggerleistung & Aushubdauer',src:'Übung Erdbau',ex:{V:1.5,fL:0.96,g:'2 (mittel)',n:180,w:180,f1:0.9,fz:0.6,fzt:'häufiges Umsetzen',M:10000},

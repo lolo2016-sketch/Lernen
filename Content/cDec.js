@@ -1,4 +1,4 @@
-// Rechenaufgabe – Aufbau siehe vorlagen/rechnen-vorlage.js
+// Rechenaufgabe – Aufbau siehe Vorlagen/rechnen-vorlage.js
 {
 const {pick,n}=B440.h;
 B440.add({id:'cDec',part:'Baubetrieb',t:'Rechnen: Deckenschalung (Flexschalung)',src:'Übung SB 1',ex:{B:9.2,L:12.15,q:11.22,aj:2.45,aS:0.75,H:2.8},
