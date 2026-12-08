@@ -37,6 +37,15 @@ button,input,textarea{font:inherit;color:inherit}
 .bar1 .brand{margin:0;font-weight:800;font-size:19px;color:#f2f1ed;letter-spacing:.01em}
 .ovb{display:flex;align-items:center;gap:9px;background:#2c2e32;border:1px solid #3d3f44;border-radius:22px;padding:5px 14px 5px 6px;min-height:44px;cursor:pointer;color:#e6e5e0;font-size:15px}
 .ovb b{color:var(--yel);font-variant-numeric:tabular-nums}
+.bar1r{display:flex;gap:6px;align-items:center}.ovb>span:last-child{white-space:nowrap}
+.tb .ic{font-size:13px}
+.tstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.tstat div{background:#25272b;border:1px solid #3a3c41;border-radius:10px;padding:10px}.tstat b{display:block;font-size:19px;color:var(--yel)}.tstat span{font-size:13px;color:#b9b8b3}
+.stf{display:grid;gap:10px;margin:8px 0}.stf label{display:flex;gap:8px;align-items:center}
+.wd{display:flex;gap:6px;flex-wrap:wrap}.wd button{background:#2c2e32;border:1px solid #3d3f44;border-radius:20px;min-width:44px;min-height:44px;color:#e6e5e0;cursor:pointer}.wd button[aria-pressed=true]{background:var(--yel);color:#1b1c1e;border-color:var(--yel);font-weight:700}
+.ov select,.ov input[type=time]{background:#2c2e32;color:#f2f1ed;border:1px solid #3d3f44;border-radius:8px;padding:9px 10px;min-height:44px;font-size:16px}
+.ov .hint{color:#b9b8b3}.ov .btn.g{color:#f2f1ed;border-color:#4a4c51}
+@media(max-width:420px){.bar1 .brand{font-size:16px}.ovb{padding:4px 10px 4px 5px;gap:6px;font-size:14px}.ring{width:24px;height:24px;-webkit-mask:radial-gradient(circle,transparent 7px,#000 8px);mask:radial-gradient(circle,transparent 7px,#000 8px)}.tb .ic{display:none}.tstat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ring{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--yel) calc(var(--p,0)*1%),#45474c 0);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px)}
 .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px)) 6px;padding:0 max(4vw,16px) 4px}
 .chips::-webkit-scrollbar{display:none}.chips button{flex:none;white-space:nowrap}
@@ -75,7 +84,10 @@ button,input,textarea{font:inherit;color:inherit}
  <div class="wrap">
   <div class="bar1">
    <p class="brand">Lerntrainer</p>
+   <div class="bar1r">
+   <button class="ovb tb" id="tbtn" aria-haspopup="dialog" aria-controls="st"><span class="ring" aria-hidden="true"></span><span><span class="ic" aria-hidden="true">⏱</span> <b id="tclk">0 min</b></span></button>
    <button class="ovb" id="ovb" aria-haspopup="dialog" aria-controls="ov"><span class="ring" id="ovr"></span><span><b id="ovp">0 %</b> Übersicht</span></button>
+   </div>
   </div>
   <div class="chips" id="fachchips" aria-label="Fach wählen"></div>
   <nav class="tabs" role="tablist">
@@ -99,6 +111,10 @@ button,input,textarea{font:inherit;color:inherit}
  </div>
  <h3 class="ovs">Alle Fächer</h3>
  <div class="fl" id="fl"></div>
+</dialog>
+<dialog class="ov" id="st" aria-labelledby="stt">
+ <div class="ovh"><h2 id="stt">Lernzeit &amp; Erinnerungen</h2><button class="ovx" id="stx" aria-label="Schließen">✕</button></div>
+ <div id="stb"></div>
 </dialog>
 
 <style>
@@ -135,6 +151,13 @@ details.lt summary{cursor:pointer;font-weight:600;min-height:32px}
 .strip .h1{background:#e3b232;color:#1b1c1e}.strip .h2{background:var(--yel);color:#1b1c1e;font-weight:700}
 .calt td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .meth th{width:30%}
+.qsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
+.qsel label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.qsel select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;min-height:46px}
+.qonly{border-left:5px solid var(--yel)}
+.part{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qlink,.linkb{background:none;border:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;font-size:14.5px;font-weight:600;min-height:40px;padding:0 2px}
+.remind{background:var(--yel2);padding:8px 12px;border-radius:8px;font-weight:600}
 </style>
 <style>
 .q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--yel);border-radius:10px;padding:16px;margin:12px 0}
@@ -167,6 +190,14 @@ details.lt summary{cursor:pointer;font-weight:600;min-height:32px}
 .step .v.r{color:var(--ok)}.step .v.w{color:var(--bad)}
 .given{background:var(--yel2);border-radius:8px;padding:10px 14px;margin:4px 0 8px}
 .src a{color:inherit}
+.lt .intro{font-size:17px}
+.tl{list-style:none;margin:.6em 0 1em;padding:0;border-left:3px solid var(--yel);}
+.tl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;padding:10px 0 10px 18px;position:relative;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl li::before{content:'';position:absolute;left:-7.5px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--yel)}
+.tl .d{font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;padding-top:1px}
+.tl b{display:block;font-size:16.5px}.tl p{margin:.25em 0 0}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:2px}}
 </style>
 <style>
 .flag{display:block;width:56px;height:42px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
@@ -191,7 +222,9 @@ details.lt summary{cursor:pointer;font-weight:600;min-height:32px}
 // Gemeinsame Grundlage für alle Inhaltsdateien
 window.B440 = { mods: {}, add(m) { this.mods[m.id] = m; }, h: {
   pick: a => a[Math.floor(Math.random() * a.length)],
-  n: (x, d = 2) => Number(x).toLocaleString('de-DE', { maximumFractionDigits: d })
+  n: (x, d = 2) => Number(x).toLocaleString('de-DE', { maximumFractionDigits: d }),
+  // Zeitleiste: [[Datum, Überschrift, Erklärung], …]
+  tl: ev => '<ol class="tl">' + ev.map(([d, t, x]) => `<li><span class="d">${d}</span><div><b>${t}</b><p>${x}</p></div></li>`).join('') + '</ol>'
 } };
 </script>
 <script src="Content/registry.js"></script>

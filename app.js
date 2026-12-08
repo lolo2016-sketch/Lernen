@@ -35,6 +35,8 @@ let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 if (!S) { S = {it: {}, days: {}, cal: {s: [0, 0], u: [0, 0], g: [0, 0]}, exam: {}, fach: 'geo', seen: {}};
   try { const old = JSON.parse(localStorage.getItem('b440-lern-v1')); if (old) for (const k in old) S.it[k] = {b: Math.min(old[k].b + 1, 6), ok: old[k].ok, d: old[k].d, n: 1, w: 0}; } catch (e) {} }
+const ensure = () => { S.time = S.time || {}; S.set = Object.assign({days: [1, 2, 3, 4, 5], at: '18:00', goal: 30}, S.set || {}); };
+ensure();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 function mark(k, ok, conf) {
   const o = S.it[k] || {b: 0, ok: 0, n: 0, w: 0};
@@ -53,6 +55,18 @@ const fachMods = f => ACT.filter(m => f === 'alle' || m.fach === f);
 const fachKeys = f => fachMods(f).flatMap(itemsOf);
 const nextDue = m => { const ds = itemsOf(m).filter(k => S.it[k]).map(k => S.it[k].d); return ds.length ? Math.min(...ds) : null; };
 
+/* ---------- Lernzeit: zählt nur, solange die App sichtbar ist und du in den letzten 2 Minuten etwas getan hast ---------- */
+let lastAct = Date.now(); const SES0 = Date.now(); let sesSec = 0;
+['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(e => addEventListener(e, () => { lastAct = Date.now(); }, {passive: true}));
+const fmtMin = sec => { const m = Math.round(sec / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
+const timeSum = n => { let t = 0; for (let i = 0; i < n; i++) { const d = new Date(Date.now() - i * DAY); t += S.time[d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')] || 0; } return t; };
+const timeAll = () => Object.values(S.time).reduce((a, b) => a + b, 0);
+function clock() {
+  const t = S.time[today()] || 0, g = S.set.goal * 60, el = document.getElementById('tclk');
+  if (el) { el.textContent = S.set.goal ? Math.round(t / 60) + '/' + S.set.goal + ' min' : fmtMin(t); el.parentElement.style.setProperty('--p', g ? Math.min(100, Math.round(100 * t / g)) : 0); el.parentElement.title = 'Lernzeit heute' + (S.set.goal ? ', Tagesziel ' + S.set.goal + ' min' : '') + ' · diese Sitzung ' + fmtMin(sesSec); }
+}
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastAct < 120000) { const k = today(); S.time[k] = (S.time[k] || 0) + 10; sesSec += 10; save(); clock(); } }, 10000);
+
 /* ---------- Kopf: Fortschritt ---------- */
 const FA = B.faecher;
 function head() {
@@ -68,7 +82,7 @@ function head() {
   document.getElementById('bars').innerHTML = grps.map(g => { const gm = ms.filter(m => (f === 'alle' ? FA.find(x => x.id === m.fach).t : m.grp) === g && !m.planned); if (!gm.length) return ''; const p = pct(gm.flatMap(itemsOf)); return `<div class="bar"><span>${esc(g)}</span><i><b style="width:${p}%"></b></i><span>${p} %</span></div>`; }).join('');
   const pl = ms.filter(m => m.planned).length;
   document.getElementById('avail').textContent = pl ? `${ms.length - pl} von ${ms.length} Themen verfügbar – ${pl} in Vorbereitung (zählen ab Freischaltung mit).` : '';
-  tower();
+  tower(); clock();
 }
 function tower() {
   const s = document.getElementById('tower'); if (!s) return;
@@ -84,6 +98,51 @@ const OV = document.getElementById('ov');
 document.getElementById('ovb').onclick = () => { head(); OV.showModal(); tower(); };
 document.getElementById('ovx').onclick = () => OV.close();
 OV.addEventListener('click', e => { const r = OV.getBoundingClientRect(); if (e.target === OV && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) OV.close(); });
+
+/* ---------- Lernzeit & Erinnerungen ---------- */
+const ST = document.getElementById('st'), WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], ICSD = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+function settings() {
+  const z = S.set, d7 = timeSum(7), days7 = (() => { let n = 0; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() - i * DAY); if (S.time[d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')]) n++; } return n; })();
+  document.getElementById('stb').innerHTML = `
+  <div class="tstat"><div><b>${fmtMin(sesSec)}</b><span>diese Sitzung</span></div><div><b>${fmtMin(S.time[today()] || 0)}</b><span>heute</span></div><div><b>${fmtMin(d7)}</b><span>letzte 7 Tage (${days7} ${days7 === 1 ? 'Tag' : 'Tage'} aktiv)</span></div><div><b>${fmtMin(timeAll())}</b><span>insgesamt</span></div></div>
+  <p class="hint">Gezählt wird nur, solange die App offen ist und du in den letzten 2 Minuten etwas getan hast.</p>
+  <h3 class="ovs">Tagesziel</h3>
+  <div class="stf"><label>Minuten pro Tag <select id="sgoal">${[0, 15, 20, 30, 45, 60, 90].map(v => `<option value="${v}" ${v === z.goal ? 'selected' : ''}>${v ? v + ' min' : 'kein Ziel'}</option>`).join('')}</select></label></div>
+  <h3 class="ovs">Erinnerungen</h3>
+  <p class="hint" style="margin-top:0">An welchen Tagen und um wie viel Uhr möchtest du erinnert werden?</p>
+  <div class="wd" id="swd">${WD.map((w, i) => `<button data-d="${i + 1}" aria-pressed="${z.days.includes(i + 1)}">${w}</button>`).join('')}</div>
+  <div class="stf"><label>Uhrzeit <input type="time" id="sat" value="${z.at}"></label></div>
+  <div class="row"><button class="btn" id="sics">In den Kalender übernehmen</button></div>
+  <p class="hint">Damit bekommst du die Erinnerung zuverlässig als Kalender-Benachrichtigung auf dem Handy – auch wenn die App geschlossen ist. Es wird eine Kalenderdatei erzeugt; öffne sie und tippe auf „Hinzufügen“. Ändern oder löschen kannst du den Termin später in deiner Kalender-App. Wenn du die Zeiten änderst, übernimm die neue Datei und lösche den alten Termin.</p>
+  <p class="hint" id="smsg"></p>`;
+  document.getElementById('sgoal').onchange = e => { z.goal = +e.target.value; save(); clock(); };
+  document.querySelectorAll('#swd button').forEach(b => b.onclick = () => { const d = +b.dataset.d; z.days = z.days.includes(d) ? z.days.filter(x => x !== d) : [...z.days, d].sort(); save(); b.setAttribute('aria-pressed', z.days.includes(d)); });
+  document.getElementById('sat').onchange = e => { z.at = e.target.value || '18:00'; save(); };
+  document.getElementById('sics').onclick = ics;
+}
+async function ics() {
+  const z = S.set, m = document.getElementById('smsg');
+  if (!z.days.length) { m.textContent = 'Wähle mindestens einen Tag.'; return; }
+  const [hh, mm] = z.at.split(':').map(Number), st = new Date(); st.setHours(hh, mm, 0, 0);
+  while (!z.days.includes((st.getDay() + 6) % 7 + 1) || st < new Date()) st.setDate(st.getDate() + 1);
+  const p = n => String(n).padStart(2, '0'), loc = x => x.getFullYear() + p(x.getMonth() + 1) + p(x.getDate()) + 'T' + p(x.getHours()) + p(x.getMinutes()) + '00';
+  const now = new Date(), stamp = now.getUTCFullYear() + p(now.getUTCMonth() + 1) + p(now.getUTCDate()) + 'T' + p(now.getUTCHours()) + p(now.getUTCMinutes()) + '00Z';
+  const url = location.href.split('#')[0];
+  const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lerntrainer//DE', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'UID:lerntrainer-' + Date.now() + '@lerntrainer', 'DTSTAMP:' + stamp, 'DTSTART:' + loc(st), 'DURATION:PT' + (z.goal || 30) + 'M',
+    'RRULE:FREQ=WEEKLY;BYDAY=' + z.days.map(d => ICSD[d - 1]).join(','), 'SUMMARY:Lernen mit dem Lerntrainer',
+    'DESCRIPTION:Zeit zum Lernen' + (z.goal ? ' – Tagesziel ' + z.goal + ' Minuten' : '') + '. ' + url, 'URL:' + url,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Zeit zum Lernen', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const file = new File([txt], 'lerntrainer-erinnerung.ics', {type: 'text/calendar'});
+  try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'Lern-Erinnerung'}); m.textContent = 'Wähle deine Kalender-App aus.'; return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  m.textContent = 'Datei erstellt – öffne „lerntrainer-erinnerung.ics“ und füge den Termin deinem Kalender hinzu.';
+}
+const openSettings = () => { settings(); ST.showModal(); };
+document.getElementById('tbtn').onclick = openSettings;
+document.getElementById('stx').onclick = () => ST.close();
+ST.addEventListener('click', e => { const r = ST.getBoundingClientRect(); if (e.target === ST && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) ST.close(); });
+const remindNow = () => { const z = S.set, d = new Date(), wd = (d.getDay() + 6) % 7 + 1, [hh, mm] = z.at.split(':').map(Number); return z.days.includes(wd) && d.getHours() * 60 + d.getMinutes() >= hh * 60 + mm && !(S.time[today()] >= 60); };
 
 /* ---------- Karte & Flaggen ---------- */
 const flag = k => `<img class="flag" src="flags/${k}.svg" alt="Flagge" loading="lazy">`;
@@ -209,8 +268,9 @@ const bindCards = () => app.querySelectorAll('.mod[data-id]').forEach(b => b.onc
 function themen() {
   const f = S.fach, fs = f === 'alle' ? FA : FA.filter(x => x.id === f); let h = '';
   fs.forEach(fo => { const ms = MODS.filter(m => m.fach === fo.id), gs = [...new Set(ms.map(m => m.grp))];
-    h += `<h2 class="fach">${esc(fo.t)}</h2><p class="sub">${esc(fo.sub)}</p>` + gs.map(g => `<div class="part">${esc(g)}</div><div class="grid">${ms.filter(m => m.grp === g).map(card).join('')}</div>`).join(''); });
+    h += `<h2 class="fach">${esc(fo.t)}</h2><p class="sub">${esc(fo.sub)}</p>` + gs.map(g => `<div class="part">${esc(g)}<button class="qlink" data-g="${esc(f === 'alle' ? fo.t + ' · ' + g : g)}">Nur Fragen ▸</button></div><div class="grid">${ms.filter(m => m.grp === g).map(card).join('')}</div>`).join(''); });
   app.innerHTML = h; bindCards();
+  app.querySelectorAll('.qlink').forEach(b => b.onclick = () => { training.pre = b.dataset.g; go('training'); });
 }
 
 function heute() {
@@ -222,15 +282,16 @@ function heute() {
   const cal = c => S.cal[c][1] ? Math.round(100 * S.cal[c][0] / S.cal[c][1]) + ' %' : '–';
   const ex = S.exam[f] || '', left = ex ? Math.ceil((new Date(ex + 'T12:00') - Date.now()) / DAY) : null, newLeft = fachMods(f).filter(m => !S.seen[m.id]).length;
   app.innerHTML = `<div class="cols">
-  <section class="lt today"><h2>Heute dran</h2>
+  <section class="lt today"><h2>Heute dran</h2>${remindNow() ? '<p class="remind">⏰ Deine Lernzeit ist dran – heute hast du noch nicht gelernt.</p>' : ''}
     <div class="todo"><div><b>${dk.length}</b><span>Wiederholungen fällig</span></div><button class="btn" id="rep" ${dk.length ? '' : 'disabled'}>Wiederholen</button></div>
     <div class="todo"><div><b>Weiter</b><span>${next ? esc(next.t) : 'Alles begonnen – jetzt festigen'}</span></div>${next ? '<button class="btn" id="nxt">Öffnen</button>' : ''}</div>
-    <div class="todo"><div><b>Rechnen</b><span>${calcs.length ? esc(calcs[0].t) : f === 'geo' ? 'In Geografie gibt es keine Rechenaufgaben' : 'Alle Rechenaufgaben aktuell erledigt'}</span></div>${calcs.length ? '<button class="btn g" id="clc">Stufe C</button>' : ''}</div>
+    <div class="todo"><div><b>Rechnen</b><span>${calcs.length ? esc(calcs[0].t) : !fachMods(f).some(m => m.kind === 'rechnen') ? 'In diesem Fach gibt es keine Rechenaufgaben' : 'Alle Rechenaufgaben aktuell erledigt'}</span></div>${calcs.length ? '<button class="btn g" id="clc">Stufe C</button>' : ''}</div>
     <p class="hint">Reihenfolge: erst Wiederholungen (verteilt lernen), dann ein neues Thema, dann eine Aufgabe ohne Hilfe. 30–45 Minuten reichen.</p>
   </section>
   <section class="lt"><h2>Dranbleiben</h2>
     <div class="strip">${days.map(([d, c]) => `<span title="${d.toLocaleDateString('de-DE')}: ${c} Antworten" class="${c ? (c > 20 ? 'h2' : 'h1') : ''}">${d.toLocaleDateString('de-DE', {weekday: 'narrow'})}</span>`).join('')}</div>
     <p>${streak ? `<b>${streak} Tag${streak > 1 ? 'e' : ''}</b> in Folge gelernt.` : 'Heute noch nicht gelernt.'} Lerntage insgesamt: ${Object.keys(S.days).length}.</p>
+    <p>Lernzeit heute <b>${fmtMin(S.time[today()] || 0)}</b>${S.set.goal ? ' von ' + S.set.goal + ' min' : ''} · 7 Tage <b>${fmtMin(timeSum(7))}</b> · gesamt <b>${fmtMin(timeAll())}</b>. <button class="linkb" id="opst">Ziel & Erinnerungen</button></p>
     <h3>Wie gut schätzt du dich ein?</h3>
     <table class="calt"><tr><td>„sicher“ angegeben</td><td>${cal('s')} richtig</td></tr><tr><td>„unsicher“</td><td>${cal('u')} richtig</td></tr><tr><td>„geraten“</td><td>${cal('g')} richtig</td></tr></table>
     <p class="hint">Liegt „sicher“ deutlich unter 90 %, überschätzt du dich – dann mehr wiederholen statt neu lernen.</p>
@@ -240,6 +301,7 @@ function heute() {
   </section></div>`;
   const rep = document.getElementById('rep'); if (rep) rep.onclick = () => { app.innerHTML = back() + '<div id="run"></div>'; bindBack('heute'); runner(document.getElementById('run'), interleave(dk).slice(0, 20), {title: 'Wiederholung', label: lab, again: heute}); };
   const nx = document.getElementById('nxt'); if (nx) nx.onclick = () => open(next);
+  const os = document.getElementById('opst'); if (os) os.onclick = openSettings;
   const cl = document.getElementById('clc'); if (cl) cl.onclick = () => calc(calcs[0], 'C');
   const ei = document.getElementById('exam'); if (ei) ei.onchange = () => { S.exam[f] = ei.value; save(); heute(); };
 }
@@ -248,9 +310,33 @@ function interleave(keys) { const g = {}; shuffle(keys).forEach(k => { const m =
 
 function training() {
   const f = S.fach, ms = fachMods(f), keys = ms.flatMap(itemsOf).filter(k => !k.endsWith(':B') && !k.endsWith(':C')), seen = keys.filter(k => S.it[k]);
-  app.innerHTML = `<div class="cols"><section class="lt"><h2>Mix-Training</h2><p>Gemischte Fragen aus allen begonnenen Themen ${f === 'alle' ? 'aller Fächer' : 'dieses Fachs'}: zuerst Fälliges und Fehler, dann der Rest. Das Mischen trainiert, Aufgaben richtig einzuordnen.</p><button class="btn" id="mix" ${seen.length ? '' : 'disabled'}>12 Fragen starten</button>${seen.length ? '' : '<p class="hint">Starte zuerst ein Thema.</p>'}</section>
-  <section class="lt"><h2>Probeklausur</h2><p>15 Fragen aus allen begonnenen Themen, Rückmeldung erst am Ende – wie in der Prüfung. Danach siehst du jede Lösung.</p><button class="btn" id="pk" ${seen.length >= 8 ? '' : 'disabled'}>Probeklausur schreiben</button>${seen.length >= 8 ? '' : '<p class="hint">Verfügbar, sobald du mindestens 8 Fragen bearbeitet hast.</p>'}</section></div><div id="run"></div>`;
-  const run = document.getElementById('run');
+  const gname = m => f === 'alle' ? FA.find(x => x.id === m.fach).t + ' · ' + m.grp : m.grp, grps = [...new Set(ms.map(gname))];
+  app.innerHTML = `<section class="lt qonly"><h2>Nur Fragen</h2><p>Ohne Lerntext und Einprägen – direkt üben. Wähle Kategorie, Thema und welche Fragen kommen sollen.</p>
+    <div class="qsel">
+      <label>Kategorie<select id="qg"><option value="">Alle Kategorien</option>${grps.map(g => `<option>${esc(g)}</option>`).join('')}</select></label>
+      <label>Thema<select id="qm"></select></label>
+      <label>Fragen<select id="qw"><option value="all">Alle Fragen</option><option value="wrong">Zuletzt falsch beantwortet</option><option value="due">Zur Wiederholung fällig</option><option value="new">Noch nie beantwortet</option></select></label>
+      <label>Anzahl<select id="qn"><option>10</option><option selected>20</option><option value="0">Alle</option></select></label>
+    </div>
+    <div class="row"><button class="btn" id="qgo">Fragen starten</button><span class="hint" id="qinfo"></span></div></section>
+  <div id="run"></div>
+  <div class="cols"><section class="lt"><h2>Mix-Training</h2><p>Gemischte Fragen aus allen begonnenen Themen ${f === 'alle' ? 'aller Fächer' : 'dieses Fachs'}: zuerst Fälliges und Fehler, dann der Rest. Das Mischen trainiert, Aufgaben richtig einzuordnen.</p><button class="btn" id="mix" ${seen.length ? '' : 'disabled'}>12 Fragen starten</button>${seen.length ? '' : '<p class="hint">Starte zuerst ein Thema.</p>'}</section>
+  <section class="lt"><h2>Probeklausur</h2><p>15 Fragen aus allen begonnenen Themen, Rückmeldung erst am Ende – wie in der Prüfung. Danach siehst du jede Lösung.</p><button class="btn" id="pk" ${seen.length >= 8 ? '' : 'disabled'}>Probeklausur schreiben</button>${seen.length >= 8 ? '' : '<p class="hint">Verfügbar, sobald du mindestens 8 Fragen bearbeitet hast.</p>'}</section></div>`;
+  const run = document.getElementById('run'), qg = document.getElementById('qg'), qm = document.getElementById('qm'), qw = document.getElementById('qw'), qn = document.getElementById('qn'), info = document.getElementById('qinfo'), go2 = document.getElementById('qgo');
+  const isQ = k => { if (k.startsWith('g:')) return true; const m = modOfKey(k), q = m && m.qs && m.qs[+k.split(':')[1]]; return q && !q.s; };
+  const pool = () => {
+    let sel = ms.filter(m => !qg.value || gname(m) === qg.value); if (qm.value) sel = sel.filter(m => m.id === qm.value);
+    let ks = sel.flatMap(itemsOf).filter(k => !k.endsWith(':B') && !k.endsWith(':C') && isQ(k));
+    if (qw.value === 'wrong') ks = ks.filter(k => S.it[k] && S.it[k].w && S.it[k].b <= 1);
+    if (qw.value === 'due') ks = ks.filter(k => S.it[k] && due(k));
+    if (qw.value === 'new') ks = ks.filter(k => !S.it[k]);
+    return ks;
+  };
+  const upd = () => { const n = pool().length; info.textContent = n ? n + ' Fragen verfügbar' : 'Keine passenden Fragen'; go2.disabled = !n; };
+  const fillM = () => { qm.innerHTML = '<option value="">Alle Themen</option>' + ms.filter(m => !qg.value || gname(m) === qg.value).map(m => `<option value="${m.id}">${esc(m.t)}</option>`).join(''); upd(); };
+  qg.onchange = fillM; qm.onchange = upd; qw.onchange = upd; fillM();
+  if (training.pre) { qg.value = training.pre; training.pre = null; fillM(); }
+  go2.onclick = () => { const n = +qn.value, ks = qm.value ? shuffle(pool()) : interleave(pool()); runner(run, n ? ks.slice(0, n) : ks, {title: qm.value ? byId(qm.value).t : (qg.value || 'Alle Kategorien'), label: lab, again: training}); };
   document.getElementById('mix').onclick = () => { const d = seen.filter(due), rest = shuffle(seen.filter(k => !due(k))); runner(run, interleave(d).concat(rest).slice(0, 12), {title: 'Mix-Training', label: lab, again: training}); };
   document.getElementById('pk').onclick = () => runner(run, shuffle(seen).slice(0, 15), {title: 'Probeklausur', defer: true, noConf: false, label: () => '', again: training});
 }
@@ -346,8 +432,8 @@ function methode() {
   <p class="hint">Flaggen: flag-icons (MIT-Lizenz). Karte: Natural Earth über world-atlas (ISC-Lizenz).</p></article></div>`;
   const io = document.getElementById('io'), msg = t => document.getElementById('iom').textContent = t;
   document.getElementById('exp').onclick = async () => { io.hidden = false; io.value = JSON.stringify(S); io.select(); try { await navigator.clipboard.writeText(io.value); msg('In die Zwischenablage kopiert.'); } catch (e) { msg('Text oben markieren und kopieren.'); } };
-  let impArmed = false; document.getElementById('imp').onclick = () => { if (!impArmed) { io.hidden = false; io.value = ''; io.focus(); impArmed = true; msg('Daten einfügen und nochmal auf „Fortschritt einfügen“ tippen.'); return; } try { const x = JSON.parse(io.value); if (!x.it) throw 0; S = x; save(); head(); msg('Übernommen.'); } catch (e) { msg('Das sind keine gültigen Fortschrittsdaten.'); } impArmed = false; };
-  let armed = false; document.getElementById('rst').onclick = () => { if (!armed) { armed = true; msg('Nochmal tippen, um wirklich alles zu löschen.'); return; } S = {it: {}, days: {}, cal: {s: [0, 0], u: [0, 0], g: [0, 0]}, exam: {}, fach: S.fach, seen: {}}; save(); head(); msg('Zurückgesetzt.'); };
+  let impArmed = false; document.getElementById('imp').onclick = () => { if (!impArmed) { io.hidden = false; io.value = ''; io.focus(); impArmed = true; msg('Daten einfügen und nochmal auf „Fortschritt einfügen“ tippen.'); return; } try { const x = JSON.parse(io.value); if (!x.it) throw 0; S = x; ensure(); save(); head(); msg('Übernommen.'); } catch (e) { msg('Das sind keine gültigen Fortschrittsdaten.'); } impArmed = false; };
+  let armed = false; document.getElementById('rst').onclick = () => { if (!armed) { armed = true; msg('Nochmal tippen, um wirklich alles zu löschen.'); return; } S = {it: {}, days: {}, cal: {s: [0, 0], u: [0, 0], g: [0, 0]}, exam: {}, fach: S.fach, seen: {}, set: S.set}; ensure(); save(); head(); msg('Zurückgesetzt.'); };
 }
 
 document.getElementById('loading').remove();
