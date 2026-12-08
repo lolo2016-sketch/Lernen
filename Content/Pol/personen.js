@@ -1,33 +1,40 @@
-// Politik – Positionen ausgewählter Politikerinnen und Politiker
-B440.add({id:'polPers',t:'Wer vertritt was? Ausgewählte Köpfe',src:'Öffentliche Äußerungen, Parteitagsreden und Programme 2025/2026 (dpa, ZDF, Tagesspiegel)',
+// Politik – Ausgewählte Köpfe und ihre öffentlich vertretenen Positionen (Stand 7.12.2026)
+(() => {
+const T = B440.h.tl;
+
+B440.add({id:'po9',t:'Köpfe und Positionen',src:'Öffentliche Äußerungen, Parteitagsreden und Programme 2025/2026 (dpa, ZDF, Tagesspiegel)',
 merke:[
- 'Merz (CDU): Wirtschaftswende, Begrenzung irregulärer Migration, Bürgergeld-Umbau, feste Unterstützung der Ukraine',
- 'Söder (CSU): Grenzkontrollen, Mütterrente, klare Absage an Koalitionen mit Grünen im Bund',
- 'Klingbeil (SPD): Investitionen per Sondervermögen, gerechtere Erbschaftsteuer, Partei und Regierung eng verzahnen',
- 'Weidel (AfD): „Remigration“, Rückkehr zur Kernkraft, Ende der Russland-Sanktionen, EU-Kritik',
- 'Brantner (Grüne): Klimaschutz plus wirtschaftsfreundlicher Kurs, Bürokratieabbau',
- 'Reichinnek (Linke): Mietendeckel, Entlastung bei Preisen, Vermögende stärker besteuern',
- 'Mohamed Ali / De Masi (BSW): „Friedenspartei“ – gegen Waffenlieferungen und Aufrüstung, Rente, Kritik an der Brandmauer'
+ 'Merz (CDU): Wirtschaftswende, Begrenzung irregulärer Migration, Bürgergeld-Umbau, Unterstützung der Ukraine',
+ 'Söder (CSU): Grenzkontrollen, Mütterrente, Absage an Schwarz-Grün im Bund',
+ 'Klingbeil (SPD): Investitionen über das Sondervermögen, gerechtere Erbschaftsteuer · Pistorius: „kriegstüchtig“',
+ 'Weidel (AfD): „Remigration“, Kernkraft, Ende der Russland-Sanktionen, EU-Kritik',
+ 'Brantner (Grüne): Klimaschutz plus Wachstum · Reichinnek (Linke): Mietendeckel, Vermögensteuer',
+ 'Kubicki (FDP): Bürgerrechte, Entlastung · Mohamed Ali / De Masi (BSW): Frieden, Sozialstaat, Kritik an der Brandmauer'
 ],
-txt:`<p>Für jede Partei im Überblick eine Person mit ihren <b>öffentlich vertretenen Kernpositionen</b> – beschreibend, ohne Bewertung. Positionen verändern sich; Zitate und Programme im Original prüfen.</p>
-<table>
-<tr><th>Friedrich Merz (CDU)</th><td>Bundeskanzler. Will „Wirtschaftswende“ durch niedrigere Unternehmenssteuern, weniger Bürokratie und günstigere Energie; Bürgergeld durch Grundsicherung mit Pflichten ersetzen; irreguläre Migration begrenzen (Zurückweisungen an Grenzen); Ukraine dauerhaft unterstützen, Bundeswehr stärken; europäische Zusammenarbeit betont.</td></tr>
-<tr><th>Markus Söder (CSU)</th><td>Bayerischer MP. Setzt auf Grenzkontrollen und harte Migrationspolitik, Ausweitung der Mütterrente, Kernkraft als Option; lehnt Schwarz-Grün im Bund strikt ab; betont bayerische Interessen im Länderfinanzausgleich.</td></tr>
-<tr><th>Lars Klingbeil (SPD)</th><td>Vizekanzler. Hohe Investitionen in Infrastruktur und Verteidigung über das Sondervermögen; Themen Lebenshaltungskosten, gute Bildung, gerechtere Erbschaftsteuer, Kampf gegen Rechtsextremismus; verteidigt seine Doppelrolle als Parteichef und Finanzminister.</td></tr>
-<tr><th>Boris Pistorius (SPD)</th><td>Verteidigungsminister. Deutschland müsse „kriegstüchtig“ werden; treibt den neuen Wehrdienst voran; Unterstützung der Ukraine.</td></tr>
-<tr><th>Alice Weidel (AfD)</th><td>Partei- und Fraktionschefin. Fordert drastische Begrenzung der Migration und „Remigration“, Rückkehr zur Kernkraft, Ende der Sanktionen gegen Russland und Wiederinbetriebnahme von Nord Stream; kritisiert die EU scharf; will Steuern und Abgaben senken.</td></tr>
-<tr><th>Franziska Brantner (Grüne)</th><td>Parteichefin. Verbindet Klimaschutz mit Wachstum und Bürokratieabbau (Leitantrag Dez. 2026); Unterstützung der Ukraine; will Mitte-Wähler erreichen.</td></tr>
-<tr><th>Heidi Reichinnek (Linke)</th><td>Fraktionschefin. Bundesweiter Mietendeckel, Preisaufsicht bei Lebensmitteln, Vermögen- und höhere Spitzensteuer; gegen Waffenlieferungen; besonders erfolgreich in sozialen Medien bei jungen Wählern.</td></tr>
-<tr><th>Wolfgang Kubicki (FDP)</th><td>Parteichef. Bürgerrechte, Steuerentlastung, Marktwirtschaft; unter ihm ersetzte der Vorstand im November 2026 den AfD-Abgrenzungsbeschluss von 2020 – Koalitionen mit „extremen Parteien“ bleiben ausgeschlossen.</td></tr>
-<tr><th>Amira Mohamed Ali / Fabio De Masi (BSW)</th><td>Parteivorsitzende. Verstehen das BSW als „Friedenspartei“: Verhandlungen statt Waffen für die Ukraine, gegen Aufrüstung; Rente und Sozialstaat; kritisieren die „Brandmauer“ zur AfD, De Masi nennt die AfD dennoch politischen Gegner.</td></tr>
-</table>`,
+txt:`<p class="intro">Für jede Partei steht hier mindestens eine Person mit ihrem Werdegang und ihren öffentlich vertretenen Kernpositionen – beschreibend, ohne Bewertung. Positionen können sich ändern; im Zweifel Reden und Programme im Original prüfen.</p>
+<h4>Porträts</h4>
+${T([
+ ['CDU','Friedrich Merz','Jahrgang 1955, Jurist aus dem Sauerland; nach einer Zeit in der Wirtschaft kehrte er in die Politik zurück und wurde 2022 CDU-Chef, 2025 Kanzler. Er will eine „Wirtschaftswende“ mit niedrigeren Unternehmenssteuern, weniger Bürokratie und günstigerer Energie. Irreguläre Migration soll begrenzt, das Bürgergeld durch eine Grundsicherung mit mehr Pflichten ersetzt werden. Außenpolitisch betont er die Unterstützung der Ukraine und eine stärkere Rolle Europas.'],
+ ['CSU','Markus Söder','Jahrgang 1967, seit 2018 bayerischer Ministerpräsident und seit 2019 CSU-Chef. Er steht für eine harte Linie in der Migrationspolitik mit Grenzkontrollen, eine Ausweitung der Mütterrente und hält Kernkraft für eine Option. Eine schwarz-grüne Koalition im Bund lehnt er strikt ab. Er setzte sich früh für Ilse Aigner als Bundespräsidentin ein.'],
+ ['SPD','Lars Klingbeil','Jahrgang 1978, aus Niedersachsen; seit 2021 SPD-Chef, seit 2025 Vizekanzler und Finanzminister. Er verantwortet die Investitionen über das Sondervermögen und nennt eine gerechtere Erbschaftsteuer, bezahlbares Leben und Bildung als Kernthemen. Er verteidigt seine Doppelrolle als Parteichef und Minister gegen Kritik aus der Partei.'],
+ ['SPD','Boris Pistorius','Jahrgang 1960, früher Innenminister Niedersachsens, seit 2023 Verteidigungsminister und laut Umfragen lange einer der beliebtesten Politiker. Er sagt, Deutschland müsse „kriegstüchtig“ werden, um abschrecken zu können. Er trieb den neuen Wehrdienst voran und unterstützt die Ukraine.'],
+ ['AfD','Alice Weidel','Jahrgang 1979, Ökonomin; seit 2022 Co-Vorsitzende, 2025 Kanzlerkandidatin. Sie fordert eine drastische Begrenzung der Migration und „Remigration“, die Rückkehr zur Kernkraft, ein Ende der Sanktionen gegen Russland und die Wiederinbetriebnahme von Nord Stream. Sie kritisiert die EU scharf und will Steuern und Abgaben senken. Co-Vorsitzender ist Tino Chrupalla.'],
+ ['Grüne','Franziska Brantner','Jahrgang 1979, Politikwissenschaftlerin aus Baden-Württemberg; seit 2024 Parteichefin mit Felix Banaszak. Sie will Klimaschutz mit Wirtschaftswachstum und Bürokratieabbau verbinden und Wähler der Mitte ansprechen. Sie unterstützt die Ukraine und eine starke EU; der Parteitag im Dezember 2026 folgte ihrem Kurs nur mit Vorbehalten.'],
+ ['Linke','Heidi Reichinnek','Jahrgang 1988, Sozialarbeiterin aus Niedersachsen; Spitzenkandidatin 2025 und Fraktionschefin. Sie fordert einen bundesweiten Mietendeckel, Preisaufsicht bei Lebensmitteln sowie Vermögensteuer und höhere Spitzensteuersätze. Sie lehnt Waffenlieferungen ab und erreicht über soziale Medien besonders junge Menschen.'],
+ ['FDP','Wolfgang Kubicki','Jahrgang 1952, Rechtsanwalt aus Schleswig-Holstein, lange Bundestagsvizepräsident; seit Mai 2026 Parteichef. Er betont Bürgerrechte, Steuerentlastung und Marktwirtschaft. Unter ihm änderte die FDP ihren Umgang mit Abstimmungen, bei denen AfD-Stimmen den Ausschlag geben, schließt Koalitionen mit „extremen Parteien“ aber weiter aus.'],
+ ['BSW','Amira Mohamed Ali & Fabio De Masi','Beide kamen aus der Linken; sie führen das BSW seit Dezember 2025, Gründerin Sahra Wagenknecht leitet die Grundwertekommission. Sie verstehen das BSW als „Friedenspartei“ und fordern Verhandlungen statt Waffenlieferungen, außerdem höhere Renten und einen starken Sozialstaat. Sie kritisieren die „Brandmauer“ zur AfD, bezeichnen die AfD aber als politischen Gegner.']
+])}`,
 qs:[
- {q:'Wer bezeichnet das Ziel, Deutschland müsse „kriegstüchtig“ werden, als zentral?',o:['Boris Pistorius','Alice Weidel','Fabio De Masi','Heidi Reichinnek'],a:0,e:'Der SPD-Verteidigungsminister prägte den Begriff 2023.'},
- {q:'Wer fordert einen bundesweiten Mietendeckel?',o:['Friedrich Merz','Heidi Reichinnek','Wolfgang Kubicki','Markus Söder'],a:1,e:'Der Mietendeckel ist ein Kernanliegen der Linken.'},
- {q:'Wessen Position: Ende der Russland-Sanktionen und Nord Stream wieder in Betrieb nehmen?',o:['Franziska Brantner','Lars Klingbeil','Alice Weidel','Friedrich Merz'],a:2,e:'Die AfD-Chefin fordert das; Union, SPD und Grüne lehnen es ab. Auch das BSW vertritt ähnliche Energieforderungen.'},
- {q:'Wer lehnt eine schwarz-grüne Koalition im Bund besonders deutlich ab?',o:['Markus Söder','Franziska Brantner','Hendrik Wüst','Lars Klingbeil'],a:0,e:'Söder (CSU) schließt Schwarz-Grün im Bund aus. Wüst regiert in NRW dagegen selbst mit den Grünen.'},
- {q:'Welche Partei versteht sich ausdrücklich als „Friedenspartei“ und kritisiert die Brandmauer zur AfD?',o:['Grüne','BSW','FDP','SPD'],a:1,e:'Das BSW unter Mohamed Ali und De Masi.'},
- {q:'Wer setzt sich für eine „gerechtere Erbschaftsteuer“ ein?',o:['Lars Klingbeil','Alice Weidel','Wolfgang Kubicki','Markus Söder'],a:0,e:'Der SPD-Chef nennt sie neben Lebenshaltungskosten und Bildung als Kernthema. Union, FDP und AfD lehnen höhere Erbschaftsteuern ab.'},
- {q:'Wessen Kurs: Klimaschutz mit Wirtschaftswachstum und Bürokratieabbau verbinden?',o:['Heidi Reichinnek','Franziska Brantner','Tino Chrupalla','Amira Mohamed Ali'],a:1,e:'Die Grünen-Chefin; ihr Leitantrag wurde im Dezember 2026 beschlossen.'},
- {s:1,q:'Erkläre dir selbst: Woran erkennst du, ob ein Politiker eine eigene Position vertritt oder die Parteilinie?',e:'Vergleich mit Programm und Parteitagsbeschlüssen; Abstimmungsverhalten im Parlament (abgeordnetenwatch.de); Abweichungen bei Gewissensfragen; Regierungsmitglieder müssen Kompromisse vertreten (Kabinettsdisziplin) – ihre Aussagen sind daher oft vorsichtiger als die von Parteichefs ohne Regierungsamt.'}
+ {q:'Wer fordert eine „Wirtschaftswende“ mit niedrigeren Unternehmenssteuern?',o:['Friedrich Merz','Heidi Reichinnek','Fabio De Masi','Franziska Brantner'],a:0,e:'CDU-Chef und Kanzler.'},
+ {q:'Wer lehnt eine schwarz-grüne Koalition im Bund strikt ab?',o:['Markus Söder','Friedrich Merz','Franziska Brantner','Lars Klingbeil'],a:0,e:'CSU-Chef.'},
+ {q:'Wer nennt eine gerechtere Erbschaftsteuer als Kernthema?',o:['Lars Klingbeil','Alice Weidel','Wolfgang Kubicki','Markus Söder'],a:0,e:'SPD-Chef und Finanzminister.'},
+ {q:'Wer sagt, Deutschland müsse „kriegstüchtig“ werden?',o:['Boris Pistorius','Alice Weidel','Fabio De Masi','Heidi Reichinnek'],a:0,e:'Verteidigungsminister (SPD).'},
+ {q:'Wer fordert ein Ende der Russland-Sanktionen und die Wiederinbetriebnahme von Nord Stream?',o:['Franziska Brantner','Alice Weidel','Friedrich Merz','Lars Klingbeil'],a:1,e:'AfD-Chefin.'},
+ {q:'Wessen Kurs: Klimaschutz mit Wachstum und Bürokratieabbau verbinden?',o:['Heidi Reichinnek','Franziska Brantner','Tino Chrupalla','Amira Mohamed Ali'],a:1,e:'Grünen-Chefin.'},
+ {q:'Wer fordert einen bundesweiten Mietendeckel?',o:['Friedrich Merz','Heidi Reichinnek','Wolfgang Kubicki','Markus Söder'],a:1,e:'Linke.'},
+ {q:'Welcher Partei gehört Wolfgang Kubicki an?',o:['CDU','FDP','SPD','BSW'],a:1,e:'Parteichef seit Mai 2026.'},
+ {q:'Welche Partei versteht sich als „Friedenspartei“ und kritisiert die Brandmauer?',o:['Grüne','BSW','FDP','SPD'],a:1,e:'Mohamed Ali & De Masi.'},
+ {q:'Wer ist Co-Vorsitzender der AfD neben Alice Weidel?',o:['Tino Chrupalla','Björn Höcke','Bernd Lucke','Jörg Meuthen'],a:0,e:'Seit 2019 Co-Vorsitzender.'},
+ {s:1,q:'Erkläre dir selbst: Warum äußern sich Regierungsmitglieder oft vorsichtiger als Parteichefs in der Opposition?',e:'Minister müssen Kabinettsbeschlüsse und Koalitionskompromisse vertreten (Kabinettsdisziplin) und tragen Verantwortung für die Umsetzung. Oppositionspolitiker können Maximalforderungen vertreten, ohne sie umsetzen zu müssen.'}
 ]});
+})();
