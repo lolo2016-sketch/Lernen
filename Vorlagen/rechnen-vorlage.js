@@ -3,8 +3,8 @@
 //   A = Musterlösung mit den Zahlen aus "ex"
 //   B = erste Hälfte der Schritte gegeben, Rest selbst rechnen
 //   C = neue Zufallszahlen aus "gen()", alles selbst rechnen
-// 1. Nach content/ kopieren, z. B. content/cPumpe.js
-// 2. In content/registry.js eintragen: { id: 'cPumpe', fach: 'bau', file: 'content/cPumpe.js' },
+// 1. Nach Content/ kopieren, z. B. Content/cPumpe.js
+// 2. In Content/registry.js eintragen: { id: 'cPumpe', fach: 'bau', file: 'Content/cPumpe.js' },
 //
 // Tipps:
 //  - "ex" = Zahlen der Übung aus der Vorlesung (Musterlösung soll mit der Übung übereinstimmen)

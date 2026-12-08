@@ -1,8 +1,8 @@
 // =====================================================================
 // VORLAGE: Theoriethema
-// 1. Datei nach content/ kopieren, z. B. content/beton.js
+// 1. Datei nach Content/ kopieren, z. B. Content/beton.js
 // 2. id eindeutig wählen (hier 'beton') und unten ausfüllen
-// 3. In content/registry.js eintragen:  { id: 'beton', fach: 'bau', file: 'content/beton.js' },
+// 3. In Content/registry.js eintragen:  { id: 'beton', fach: 'bau', file: 'Content/beton.js' },
 //    (einen vorhandenen Platzhalter mit gleicher id einfach ersetzen)
 //
 // Lerntipps beim Schreiben (so wirkt das Thema am besten):
